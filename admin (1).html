@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Owner | Teololetstore • Adopt Me Pet Shop</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Elegant Script/Serif + Clean Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Warm Wood & Starry Aesthetic */
+        :root {
+            --wood-dark: #2c1d14;
+            --wood-mid: #3d281c;
+            --wood-deep: #1e130c;
+            --cream: #fffaf3;
+            --cream-soft: #f5ece1;
+            --gold: #eab308;
+            --gold-light: #fde68a;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--wood-dark);
+            color: var(--cream);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-script {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Realistic Dark Warm Wood Grain Texture */
+        .wood-bg {
+            background-color: #2c1d14;
+            background-image:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(0, 0, 0, 0.14) 0px,
+                    rgba(0, 0, 0, 0.14) 2px,
+                    transparent 2px,
+                    transparent 20px
+                ),
+                repeating-linear-gradient(
+                    92deg,
+                    rgba(92, 58, 33, 0.11) 0px,
+                    rgba(92, 58, 33, 0.11) 4px,
+                    transparent 4px,
+                    transparent 28px
+                ),
+                radial-gradient(ellipse at 20% 10%, rgba(128, 82, 48, 0.32) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 60%, rgba(161, 108, 59, 0.2) 0%, transparent 50%),
+                linear-gradient(180deg, #2c1d14 0%, #3d281c 50%, #21150e 100%);
+            background-attachment: fixed;
+        }
+
+        /* Soft Glassmorphism Cards */
+        .glass-card {
+            background: rgba(44, 29, 20, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(253, 230, 138, 0.2);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .cream-card {
+            background: linear-gradient(145deg, #fffaf3 0%, #f5ece1 100%);
+            border: 1px solid rgba(180, 120, 60, 0.28);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+        }
+
+        /* Twinkling Golden Stars Animation */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.22; transform: scale(0.8); }
+            50% { opacity: 0.95; transform: scale(1.15); }
+        }
+        .star-twinkle {
+            animation: twinkle var(--duration, 3.8s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            transform-origin: center;
+        }
+
+        /* Vinyl Spin for Fallback Banner */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spin {
+            animation: slowSpin 18s linear infinite;
+        }
+
+        /* Cute Bear Float */
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(2deg); }
+        }
+        .bear-float {
+            animation: gentleBounce 3.2s ease-in-out infinite;
+        }
+
+        /* Badge Glows */
+        .badge-m { background: linear-gradient(135deg,#a855f7,#7e22ce); color:#fff; box-shadow: 0 0 8px rgba(168,85,247,.6); }
+        .badge-n {
+            background: linear-gradient(135deg, #a3e635 0%, #eab308 100%);
+            color: #1f2937;
+            box-shadow: 0 0 8px rgba(163, 230, 53, 0.45);
+        }
+        .badge-f {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            color: #ffffff;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+        }
+        .badge-r {
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+            color: #ffffff;
+            box-shadow: 0 0 8px rgba(251, 113, 133, 0.4);
+        }
+
+        /* Toast Transition */
+        .toast-show {
+            opacity: 1 !important;
+            transform: translate(-50%, 0) !important;
+            pointer-events: auto !important;
+        }
+
+        /* Smooth Scrollbar */
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #1e130c; }
+        ::-webkit-scrollbar-thumb { background: #5c3a21; border-radius: 999px; }
+</style>
+<style>header,main,footer,#sticky-cart-bar,#modal-admin-panel [onclick*="closeModal"]{display:none!important}#modal-admin-panel{padding-bottom:4.5rem}</style>
+</head>
+<body class="wood-bg min-h-screen relative">
+
+    <!-- Scattered Glowing Golden Stars Background Layer -->
+    <div id="stars-layer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
+
+    <!-- Main Content Container -->
+    <div class="relative z-10 max-w-2xl mx-auto px-3.5 sm:px-4 pt-4 pb-32">
+
+        <!-- 1. TOP USER HEADER BAR -->
+        <header class="glass-card rounded-2xl px-3.5 sm:px-4 py-3 mb-4 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <button onclick="tapBearMascot()" title="Klik beruang untuk keberuntungan!" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-amber-900/60 border border-amber-300/40 flex items-center justify-center text-2xl shadow-md hover:scale-105 active:scale-95 transition">
+                    🐻
+                </button>
+                <div>
+                    <p class="text-[11px] sm:text-xs text-amber-200/80 font-medium">Selamat datang di Teololetstore</p>
+                    <p class="text-xs sm:text-sm font-bold text-amber-50 flex items-center gap-1">
+                        Roblox: <span id="display-username" class="text-amber-300">@guest</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button onclick="openModal('modal-username')" class="px-2.5 sm:px-3 py-2 rounded-xl bg-amber-200/15 hover:bg-amber-200/25 border border-amber-200/30 text-amber-100 text-[11px] sm:text-xs font-semibold transition active:scale-95">
+                    ✏️ Username
+                </button>
+                <button onclick="openModal('modal-guide')" class="px-2.5 sm:px-3 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 text-[11px] sm:text-xs font-bold shadow-md transition active:scale-95">
+                    📖 Cara Order
+                </button>
+                <button onclick="openAdminEntry()" title="Panel Admin" class="px-2.5 sm:px-3 py-2 rounded-xl bg-stone-900/70 hover:bg-stone-800 border border-amber-300/35 text-amber-200 text-[11px] sm:text-xs font-bold shadow transition active:scale-95 flex items-center gap-1">
+                    🔒 <span class="hidden sm:inline">Admin</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. RECTANGULAR HERO BANNER (Vintage Brown Vinyl Aesthetic) -->
+        <section class="relative w-full h-44 sm:h-56 rounded-3xl overflow-hidden mb-5 border border-amber-200/25 shadow-2xl group">
+            <img
+                id="hero-banner-img"
+                src="1000317986.png"
+                alt="Teololetstore Vintage Vinyl Banner"
+                class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                onerror="showVinylFallback()"
+            >
+
+            <!-- Custom CSS/SVG Vintage Vinyl Fallback -->
+            <div id="vinyl-fallback" class="hidden absolute inset-0 bg-gradient-to-br from-[#2d1a10] via-[#4a2e1d] to-[#1d110a] flex items-center justify-center overflow-hidden">
+                <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-amber-500/20 blur-3xl"></div>
+                <div class="absolute -right-12 -bottom-12 w-72 h-72 rounded-full bg-orange-900/40 blur-3xl"></div>
+                <svg class="vinyl-spin absolute -right-16 sm:-right-8 w-64 h-64 sm:w-80 sm:h-80 opacity-85 drop-shadow-2xl" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="96" fill="#18100c" stroke="#5c3a21" stroke-width="2"/>
+                    <circle cx="100" cy="100" r="82" fill="none" stroke="#3a2417" stroke-width="1.5"/>
+                    <circle cx="100" cy="100" r="68" fill="none" stroke="#3a2417" stroke-width="1.5"/>
+                    <circle cx="100" cy="100" r="54" fill="none" stroke="#3a2417" stroke-width="1.5"/>
+                    <circle cx="100" cy="100" r="40" fill="none" stroke="#3a2417" stroke-width="1.5"/>
+                    <circle cx="100" cy="100" r="28" fill="#c28e5c"/>
+                    <circle cx="100" cy="100" r="5" fill="#18100c"/>
+                </svg>
+            </div>
+
+            <!-- Dark Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1e130c]/90 via-[#2c1d14]/40 to-transparent flex flex-col justify-end p-5 sm:p-6">
+                <div class="inline-flex items-center gap-1.5 w-fit px-2.5 py-1 rounded-full bg-amber-950/75 border border-amber-300/35 text-amber-200 text-[10px] sm:text-[11px] font-semibold mb-1.5 backdrop-blur-sm">
+                    <span>✨</span> Official Roblox Adopt Me Store
+                </div>
+                <h1 class="font-script text-3xl sm:text-5xl text-amber-100 drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] tracking-wide">
+                    Teololetstore
+                </h1>
+                <p class="text-[11px] sm:text-sm text-amber-200/90 font-medium mt-0.5 drop-shadow">
+                    Adopt Me Pet Shop • Siapa Cepat Dia Dapat!
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. ANNOUNCEMENT CARD + Emoji Reactions (Saved in localStorage) -->
+        <section class="cream-card rounded-3xl p-4 sm:p-5 mb-5 text-stone-800 relative overflow-hidden">
+            <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-amber-400/20 blur-xl pointer-events-none"></div>
+            <div class="flex items-start gap-3">
+                <div class="text-3xl shrink-0 bg-amber-900/10 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center border border-amber-800/15">
+                    🐻
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] sm:text-[11px] font-bold tracking-wide flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-200 animate-ping"></span> BATCH BUKA
+                        </span>
+                        <span class="text-[11px] sm:text-xs font-semibold text-amber-900/70">Pengumuman Toko</span>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-stone-900 mt-1.5 leading-snug">
+                        Batch Baru Buka! Yuk order pet impianmu sebelum kehabisan! 🍯✨
+                    </p>
+                    <p class="text-[11px] sm:text-xs text-stone-600 mt-1">
+                        Transaksi cepat, aman via QRIS, langsung in-game trade setelah konfirmasi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Live Clickable Emoji Reactions -->
+            <div id="reactions-bar" class="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-3.5 pt-3 border-t border-amber-900/15">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- 4. CATALOG SECTION (Search + 2-Column Grid) -->
+        <section>
+            <div class="flex flex-wrap items-end justify-between gap-2 mb-3 px-1">
+                <div>
+                    <h2 class="font-serif-title text-xl sm:text-2xl text-amber-100 font-bold tracking-wide">
+                        Katalog Pet Adopt Me
+                    </h2>
+                    <p class="text-[11px] sm:text-xs text-amber-200/75 mt-0.5">Pilih pet yang kamu mau &amp; langsung checkout</p>
+                </div>
+                <div class="flex items-center gap-1 text-[10px] font-bold">
+                    <span class="badge-m px-2 py-0.5 rounded-md">M</span>
+                    <span class="badge-n px-2 py-0.5 rounded-md">N</span>
+                    <span class="badge-f px-2 py-0.5 rounded-md">F</span>
+                    <span class="badge-r px-2 py-0.5 rounded-md">R</span>
+                </div>
+            </div>
+
+            <!-- Search & Filter Bar -->
+            <div class="flex flex-wrap gap-2 mb-4">
+                <div class="relative flex-1 min-w-[160px]">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-amber-200/60 text-xs">🔍</span>
+                    <input
+                        type="text"
+                        id="search-input"
+                        oninput="renderCatalog()"
+                        placeholder="Cari nama pet..."
+                        class="w-full pl-8 pr-3 py-2 rounded-xl bg-[#1e130c]/75 border border-amber-200/25 text-amber-50 placeholder-amber-200/45 text-xs font-medium focus:outline-none focus:border-amber-400"
+                    >
+                </div>
+                <select
+                    id="filter-status"
+                    onchange="renderCatalog()"
+                    class="px-3 py-2 rounded-xl bg-[#1e130c]/75 border border-amber-200/25 text-amber-100 text-xs font-semibold focus:outline-none focus:border-amber-400"
+                >
+                    <option value="all">Semua Stok</option>
+                    <option value="available">Tersedia</option>
+                    <option value="sold">Sold Out</option>
+                </select>
+            </div>
+
+            <!-- Strict 2-Column Catalog Grid on ALL screen sizes -->
+            <div id="catalog-grid" class="grid grid-cols-2 gap-3 sm:gap-4">
+                <!-- Pet cards rendered via JS -->
+            </div>
+        </section>
+
+        <!-- Cozy Footer with Admin Shortcut -->
+        <footer class="text-center mt-10 text-xs text-amber-200/55 space-y-2">
+            <p class="font-script text-lg text-amber-200/80">Teololetstore</p>
+            <p>Adopt Me Pet Shop • Aman, Cepat &amp; Terpercaya 🐻✨</p>
+            <div class="pt-1">
+                <button onclick="openAdminEntry()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/50 hover:bg-amber-900/60 border border-amber-200/20 text-[11px] text-amber-200/75 hover:text-amber-100 transition">
+                    🔒 Kelola Stok (Admin)
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- FLOATING INTERACTIVE BEAR MASCOT BUTTON -->
+    <button onclick="tapBearMascot()" aria-label="Tap Beruang untuk Keberuntungan" class="bear-float fixed bottom-24 right-4 z-30 w-13 h-13 sm:w-14 sm:h-14 p-2.5 rounded-full bg-gradient-to-br from-amber-200 to-amber-400 border-2 border-amber-900/40 shadow-[0_8px_20px_rgba(0,0,0,0.5)] flex items-center justify-center text-2xl sm:text-3xl hover:scale-110 active:scale-95 transition">
+        🐻
+    </button>
+
+    <!-- 5. STICKY FLOATING CART BAR -->
+    <div id="sticky-cart-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-1.75rem)] max-w-2xl z-40 transform translate-y-28 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="cream-card rounded-2xl p-3 sm:px-5 sm:py-3.5 flex items-center justify-between gap-3 border-2 border-amber-500/50">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#3d281c] text-amber-100 flex items-center justify-center font-bold text-sm shadow-inner">
+                    <span id="cart-count">0</span>
+                </div>
+                <div>
+                    <div class="text-[10px] sm:text-[11px] font-semibold text-amber-900/70">Total Pesanan</div>
+                    <div id="cart-total" class="text-sm sm:text-lg font-extrabold text-stone-900 leading-tight">Rp 0</div>
+                </div>
+            </div>
+            <button onclick="openCheckoutModal()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#3d281c] to-[#5c3a21] hover:from-[#4d3222] hover:to-[#6e4629] text-amber-100 text-xs sm:text-sm font-bold shadow-lg transition active:scale-95 flex items-center gap-1.5">
+                Checkout / Bayar <span>→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- MODAL: Ganti Username -->
+    <div id="modal-username" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="glass-card bg-[#2c1d14]/95 rounded-3xl w-full max-w-sm p-6 relative border border-amber-200/30">
+            <button onclick="closeModal('modal-username')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-amber-200/10 hover:bg-amber-200/20 text-amber-100 flex items-center justify-center">✕</button>
+            <h3 class="font-serif-title text-xl text-amber-100 font-bold mb-1">Username Roblox</h3>
+            <p class="text-xs text-amber-200/75 mb-4">Masukkan username Roblox kamu agar seller bisa langsung invite &amp; trade petnya.</p>
+            <div class="relative mb-5">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-300 font-bold">@</span>
+                <input type="text" id="input-username" placeholder="contoh: sushieen" maxlength="24" class="w-full pl-8 pr-4 py-3 rounded-xl bg-[#1e130c] border border-amber-200/30 text-amber-50 text-sm font-semibold focus:outline-none focus:border-amber-400">
+            </div>
+            <div class="flex gap-2.5">
+                <button onclick="closeModal('modal-username')" class="flex-1 py-2.5 rounded-xl bg-amber-200/10 hover:bg-amber-200/20 text-amber-100 text-sm font-semibold">Batal</button>
+                <button onclick="saveUsername()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-stone-950 text-sm font-bold shadow-md">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Cara Order -->
+    <div id="modal-guide" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="cream-card rounded-3xl w-full max-w-sm p-6 text-stone-800 relative">
+            <button onclick="closeModal('modal-guide')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-stone-800 flex items-center justify-center font-bold">✕</button>
+            <div class="flex items-center gap-2 mb-4">
+                <span class="text-2xl">📖</span>
+                <h3 class="font-serif-title text-xl font-bold text-stone-900">Cara Order</h3>
+            </div>
+            <ol class="space-y-3 text-sm text-stone-700 font-medium">
+                <li class="flex gap-2.5"><span class="w-6 h-6 rounded-full bg-amber-800 text-amber-50 text-xs font-bold flex items-center justify-center shrink-0">1</span><span>Isi <strong>Username Roblox</strong> kamu di menu bagian atas.</span></li>
+                <li class="flex gap-2.5"><span class="w-6 h-6 rounded-full bg-amber-800 text-amber-50 text-xs font-bold flex items-center justify-center shrink-0">2</span><span>Klik <strong>Pilih Pet</strong> pada katalog untuk memasukkan ke keranjang.</span></li>
+                <li class="flex gap-2.5"><span class="w-6 h-6 rounded-full bg-amber-800 text-amber-50 text-xs font-bold flex items-center justify-center shrink-0">3</span><span>Tekan tombol <strong>Checkout / Bayar</strong> di bagian bawah layar.</span></li>
+                <li class="flex gap-2.5"><span class="w-6 h-6 rounded-full bg-amber-800 text-amber-50 text-xs font-bold flex items-center justify-center shrink-0">4</span><span>Scan <strong>QRIS MIDNIGHT_STOREEE</strong> &amp; bayar sesuai total nominal.</span></li>
+                <li class="flex gap-2.5"><span class="w-6 h-6 rounded-full bg-amber-800 text-amber-50 text-xs font-bold flex items-center justify-center shrink-0">5</span><span>Klik <strong>Konfirmasi Pembayaran</strong> &amp; tunggu verifikasi seller untuk trade in-game!</span></li>
+            </ol>
+            <button onclick="closeModal('modal-guide')" class="w-full mt-6 py-3 rounded-xl bg-[#3d281c] hover:bg-[#4d3222] text-amber-100 text-sm font-bold shadow-md transition">
+                Siap, Mengerti! 🐻
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: Bear Luck Quote Popup -->
+    <div id="modal-bear" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="cream-card rounded-3xl w-full max-w-xs p-6 text-center text-stone-800 relative">
+            <div class="text-6xl mb-3 bear-float">🐻✨</div>
+            <h3 class="font-serif-title text-lg font-bold text-stone-900 mb-2">Pesan Keberuntungan</h3>
+            <p id="bear-quote-text" class="text-sm text-stone-700 font-medium leading-relaxed mb-5"></p>
+            <button onclick="closeModal('modal-bear')" class="px-6 py-2.5 rounded-xl bg-amber-800 hover:bg-amber-900 text-amber-50 text-xs font-bold shadow">
+                Terima Kasih, Beruang!
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: Checkout & QRIS Payment -->
+    <div id="modal-checkout" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="cream-card rounded-3xl w-full max-w-md max-h-[92vh] overflow-y-auto text-stone-800 relative my-auto shadow-2xl">
+            <div class="sticky top-0 bg-[#fffaf3]/95 backdrop-blur px-5 py-4 border-b border-amber-900/15 flex items-center justify-between z-10 rounded-t-3xl">
+                <div>
+                    <h3 id="checkout-title" class="font-serif-title text-lg font-bold text-stone-900">Checkout &amp; Pembayaran</h3>
+                    <p id="checkout-subtitle" class="text-[11px] text-amber-900/70 font-medium">Teololetstore • Invoice Resmi</p>
+                </div>
+                <button onclick="closeModal('modal-checkout')" class="w-8 h-8 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-stone-800 flex items-center justify-center font-bold">✕</button>
+            </div>
+
+            <!-- STEP 1: INVOICE SUMMARY + QRIS -->
+            <div id="checkout-step-pay" class="p-5 space-y-4">
+                <div class="bg-white/85 rounded-2xl p-4 border border-amber-900/15 shadow-sm">
+                    <div class="flex justify-between text-xs text-stone-600 mb-1">
+                        <span>ID Invoice</span>
+                        <span id="invoice-id-preview" class="font-bold text-amber-900">TLT-00000</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-stone-600 mb-3 pb-2 border-b border-amber-900/10">
+                        <span>Username Roblox</span>
+                        <span id="invoice-username" class="font-bold text-stone-900">@guest</span>
+                    </div>
+                    <div id="invoice-items-list" class="space-y-2 text-xs sm:text-sm mb-3"></div>
+                    <div class="flex justify-between items-center pt-2.5 border-t border-amber-900/15">
+                        <span class="text-sm font-bold text-stone-800">Total Pembayaran</span>
+                        <span id="invoice-total-display" class="text-lg font-extrabold text-amber-900">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- QRIS Card -->
+                <div class="bg-white rounded-2xl p-4 border-2 border-stone-200 shadow-md text-center">
+                    <div class="flex items-center justify-between border-b border-stone-200 pb-2 mb-3">
+                        <span class="font-extrabold text-sm tracking-tight text-stone-900">QRIS</span>
+                        <span class="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full border border-red-200">GPN</span>
+                    </div>
+                    <div class="font-bold text-base text-stone-900 tracking-wide">MIDNIGHT_STOREEE</div>
+                    <div class="text-xs text-stone-600 mt-0.5">NMID : <span class="font-semibold text-stone-800">ID1023265270703</span></div>
+                    <div class="text-xs font-bold text-stone-700 mt-0.5 mb-3">A01</div>
+
+                    <div class="relative w-52 h-52 mx-auto rounded-xl overflow-hidden border border-stone-200 bg-stone-50 flex items-center justify-center p-2">
+                        <img id="qris-img" src="1000027788.jpg" alt="QRIS MIDNIGHT_STOREEE" class="w-full h-full object-contain" onerror="showQrisFallback()">
+                        <div id="qris-fallback" class="hidden w-full h-full flex flex-col items-center justify-center">
+                            <svg class="w-40 h-40" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                                <rect width="33" height="33" fill="#ffffff"/>
+                                <path d="M2 2h7v7H2V2zm1 1v5h5V3H3zm1 1h3v3H4V4z" fill="#000"/>
+                                <path d="M24 2h7v7h-7V2zm1 1v5h5V3h-5zm1 1h3v3h-3V4z" fill="#000"/>
+                                <path d="M2 24h7v7H2v-7zm1 1v5h5v-5H3zm1 1h3v3H4v-3z" fill="#000"/>
+                                <rect x="11" y="2" width="2" height="2" fill="#000"/><rect x="15" y="2" width="3" height="2" fill="#000"/>
+                                <rect x="20" y="3" width="2" height="3" fill="#000"/><rect x="12" y="6" width="4" height="2" fill="#000"/>
+                                <rect x="11" y="11" width="11" height="11" fill="#000"/><rect x="12" y="12" width="9" height="9" fill="#fff"/>
+                                <rect x="14" y="14" width="5" height="5" fill="#000"/><rect x="24" y="12" width="3" height="2" fill="#000"/>
+                                <rect x="12" y="24" width="2" height="4" fill="#000"/><rect x="16" y="25" width="4" height="2" fill="#000"/>
+                                <rect x="22" y="24" width="3" height="3" fill="#000"/><rect x="27" y="26" width="3" height="4" fill="#000"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] font-semibold text-stone-700 mt-3">SATU QRIS UNTUK SEMUA</p>
+                    <button onclick="copyTotalNominal()" class="mt-3 w-full py-2 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-800 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <span>📋</span> Salin Total Nominal (<span id="copy-nominal-label">Rp 0</span>)
+                    </button>
+                </div>
+
+                <button onclick="confirmPayment()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#3d281c] to-[#5c3a21] hover:from-[#4d3222] hover:to-[#6e4629] text-amber-100 text-sm font-bold shadow-lg transition active:scale-95">
+                    ✓ Konfirmasi Pembayaran
+                </button>
+            </div>
+
+            <!-- STEP 2: SUCCESS RECEIPT -->
+            <div id="checkout-step-success" class="hidden p-6 text-center space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 border-2 border-emerald-500 text-3xl flex items-center justify-center mx-auto shadow-md">✓</div>
+                <div>
+                    <h4 class="font-serif-title text-xl font-bold text-stone-900">Pesanan Diterima!</h4>
+                    <span class="inline-block mt-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-400 text-amber-900 text-xs font-bold">
+                        Status: Menunggu Verifikasi Seller
+                    </span>
+                </div>
+                <div class="bg-white/85 rounded-2xl p-4 border border-amber-900/15 text-left text-xs space-y-2">
+                    <div class="flex justify-between"><span class="text-stone-500">ID Invoice</span><span id="receipt-id" class="font-bold text-amber-900">TLT-00000</span></div>
+                    <div class="flex justify-between"><span class="text-stone-500">Username Roblox</span><span id="receipt-username" class="font-bold text-stone-900">@guest</span></div>
+                    <div class="flex justify-between"><span class="text-stone-500">Total Dibayar</span><span id="receipt-total" class="font-bold text-emerald-700">Rp 0</span></div>
+                </div>
+                <div class="space-y-2 pt-1">
+                    <button onclick="copyReceiptText()" class="w-full py-2.5 rounded-xl bg-amber-200/70 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">
+                        📋 Salin Ringkasan Invoice
+                    </button>
+                    <button onclick="finishAndClose()" class="w-full py-3 rounded-xl bg-[#3d281c] hover:bg-[#4d3222] text-amber-100 text-sm font-bold shadow transition">
+                        Kembali ke Toko 🐻
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: LOGIN PIN ADMIN -->
+    <div id="modal-admin-login" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="glass-card bg-[#2c1d14]/95 rounded-3xl w-full max-w-xs p-6 relative border border-amber-300/35 text-center">
+            <button onclick="closeModal('modal-admin-login')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-amber-200/10 hover:bg-amber-200/20 text-amber-100 flex items-center justify-center">✕</button>
+            <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-2xl mx-auto mb-3">🔒</div>
+            <h3 class="font-serif-title text-xl text-amber-100 font-bold mb-1">Akses Admin</h3>
+            <p class="text-[11px] text-amber-200/75 mb-4">Masukkan PIN Admin untuk mengelola katalog &amp; stok pet.</p>
+            <input
+                type="password"
+                inputmode="numeric"
+                id="input-admin-pin"
+                placeholder="••••"
+                maxlength="12"
+                onkeydown="if(event.key==='Enter') verifyAdminPin()"
+                class="w-full text-center tracking-[0.4em] px-4 py-3 rounded-xl bg-[#1e130c] border border-amber-200/30 text-amber-100 text-lg font-bold focus:outline-none focus:border-amber-400 mb-2"
+            >
+            <p class="text-[10px] text-amber-200/55 mb-4">PIN default: <strong>1234</strong> (bisa diubah di dalam Panel Admin)</p>
+            <div class="flex gap-2">
+                <button onclick="closeModal('modal-admin-login')" class="flex-1 py-2.5 rounded-xl bg-amber-200/10 hover:bg-amber-200/20 text-amber-100 text-xs font-semibold">Batal</button>
+                <button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-stone-950 text-xs font-bold shadow">Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PANEL ADMIN KELOLA STOK -->
+    <div id="modal-admin-panel" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="cream-card rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto text-stone-800 relative my-auto shadow-2xl">
+            <!-- Header -->
+            <div class="sticky top-0 bg-[#fffaf3]/95 backdrop-blur px-5 py-4 border-b border-amber-900/15 flex items-center justify-between z-10 rounded-t-3xl">
+                <div>
+                    <h3 class="font-serif-title text-lg font-bold text-stone-900 flex items-center gap-1.5">🛠️ Panel Admin</h3>
+                    <p class="text-[11px] text-amber-900/70 font-medium">Kelola Katalog &amp; Stok Teololetstore</p>
+                </div>
+                <button onclick="closeModal('modal-admin-panel')" class="w-8 h-8 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-stone-800 flex items-center justify-center font-bold">✕</button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-5">
+                <!-- LocalStorage Warning Note -->
+                <div class="bg-amber-100/80 border border-amber-400/70 rounded-2xl p-3 text-[11px] text-amber-950 leading-relaxed">
+                    <strong>ℹ️ Catatan Penting:</strong> Semua perubahan stok, harga, dan PIN tersimpan di <strong>localStorage browser perangkat ini</strong>. Perubahan belum tersinkronisasi otomatis ke HP pembeli lain tanpa database cloud (seperti Firebase).
+                </div>
+
+                <!-- Form Tambah Pet Baru -->
+                <div class="bg-white/85 rounded-2xl p-4 border border-amber-900/15 shadow-sm space-y-3">
+                    <h4 id="admin-form-title" class="text-sm font-bold text-stone-900 flex items-center gap-1.5">➕ Tambah Pet Baru</h4>
+                    <input type="hidden" id="admin-edit-id" value="">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-bold text-stone-700 mb-1">Nama Pet</label>
+                            <input type="text" id="admin-pet-name" placeholder="Contoh: NFR Frost Dragon" class="w-full px-3 py-2 rounded-xl bg-[#fffaf3] border border-amber-900/20 text-xs font-semibold focus:outline-none focus:border-amber-600">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-stone-700 mb-1">Harga (angka Rupiah)</label>
+                            <input type="number" id="admin-pet-price" placeholder="Contoh: 250000" min="0" class="w-full px-3 py-2 rounded-xl bg-[#fffaf3] border border-amber-900/20 text-xs font-semibold focus:outline-none focus:border-amber-600">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-bold text-stone-700 mb-1">File / URL Gambar</label>
+                            <input type="text" id="admin-pet-image" placeholder="contoh: pet.jpg atau https://..." class="w-full px-3 py-2 rounded-xl bg-[#fffaf3] border border-amber-900/20 text-xs font-medium focus:outline-none focus:border-amber-600">
+                            <input type="file" id="admin-pet-file" accept="image/*" onchange="pickPetImage(this)" class="block w-full mt-2 text-xs">
+                            <img id="admin-pet-preview" alt="Pratinjau gambar pet" class="hidden mt-2 w-20 h-20 object-contain rounded-xl border border-amber-900/20">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-stone-700 mb-1">Status Stok</label>
+                            <select id="admin-pet-status" class="w-full px-3 py-2 rounded-xl bg-[#fffaf3] border border-amber-900/20 text-xs font-semibold focus:outline-none focus:border-amber-600">
+                                <option value="available">Tersedia</option>
+                                <option value="sold">Sold Out</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                            <label class="block text-[11px] font-bold text-stone-700 mb-1">Jumlah Stok</label>
+                            <input type="number" id="admin-pet-stock" min="0" step="1" value="1" oninput="document.getElementById('admin-pet-status').value = this.value === '0' ? 'sold' : 'available'" class="w-full px-3 py-2 rounded-xl bg-[#fffaf3] border border-amber-900/20 text-xs font-semibold">
+                        </div>
+                        <div>
+                        <label class="block text-[11px] font-bold text-stone-700 mb-1.5">Pilihan Badge</label>
+                        <div class="flex items-center gap-3 text-xs font-bold">
+                            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="badge-chk-M" class="accent-purple-600 w-4 h-4"> <span class="badge-m px-2 py-0.5 rounded text-[10px]">M</span> Mega</label>
+                            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="badge-chk-N" class="accent-amber-600 w-4 h-4"> <span class="badge-n px-2 py-0.5 rounded text-[10px]">N</span> Neon</label>
+                            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="badge-chk-F" checked class="accent-sky-600 w-4 h-4"> <span class="badge-f px-2 py-0.5 rounded text-[10px]">F</span> Fly</label>
+                            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="badge-chk-R" checked class="accent-rose-600 w-4 h-4"> <span class="badge-r px-2 py-0.5 rounded text-[10px]">R</span> Ride</label>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 pt-1">
+                        <button onclick="saveAdminPet()" id="admin-save-btn" class="flex-1 py-2.5 rounded-xl bg-[#3d281c] hover:bg-[#4d3222] text-amber-100 text-xs font-bold shadow transition">
+                            Simpan Pet
+                        </button>
+                        <button onclick="resetAdminForm()" id="admin-cancel-edit-btn" class="hidden px-4 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 text-xs font-bold transition">
+                            Batal Edit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Daftar Pet Saat Ini -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-sm font-bold text-stone-900">📦 Daftar Pet di Katalog (<span id="admin-total-count">0</span>)</h4>
+                    </div>
+                    <div id="admin-pet-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Pengaturan PIN & Reset -->
+                <div class="bg-white/85 rounded-2xl p-4 border border-amber-900/15 space-y-3">
+                    <h4 class="text-sm font-bold text-stone-900">🔑 Ubah PIN Admin</h4>
+                    <div class="flex gap-2">
+                        <input type="password" inputmode="numeric" id="admin-new-pin" placeholder="PIN baru (6 angka)" maxlength="6" class="flex-1 px-3 py-2 rounded-xl bg-[#fffaf3] border border-amber-900/20 text-xs font-semibold focus:outline-none focus:border-amber-600">
+                        <button onclick="changeAdminPin()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
+                            Ganti PIN
+                        </button>
+                    </div>
+                    <div class="pt-2 border-t border-amber-900/10 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-stone-600">Kembalikan daftar ke 4 pet awal?</span>
+                        <button onclick="resetDefaultCatalog()" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold border border-rose-200 transition">
+                            🔄 Reset ke 4 Pet Awal
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Soft Toast Notification -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 pointer-events-none z-[100] px-4 py-2.5 rounded-full bg-[#fffaf3] text-stone-900 text-xs font-bold shadow-2xl border border-amber-400 transition-all duration-300">
+        Berhasil!
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // Storage Keys
+        const STORAGE_KEYS = {
+            CATALOG: 'teololet_catalog_v1',
+            PIN: 'teololet_admin_pin_v1',
+            USERNAME: 'teololet_username',
+            REACTIONS: 'teololet_reactions_v1'
+        };
+
+        // 4 Default Pets (Exact Filenames & Prices)
+        const DEFAULT_CATALOG = [
+            {
+                id: 'nfr-bat-dragon',
+                name: 'NFR Bat Dragon',
+                badges: ['N', 'F', 'R'],
+                price: 9000000,
+                image: '1000327090.jpg',
+                soldOut: false,
+                icon: '🦇'
+            },
+            {
+                id: 'fr-cow',
+                name: 'FR Cow',
+                badges: ['F', 'R'],
+                price: 170000,
+                image: '1000327091.jpg',
+                soldOut: false,
+                icon: '🐮'
+            },
+            {
+                id: 'fr-arctic-fox',
+                name: 'FR Arctic Fox',
+                badges: ['F', 'R'],
+                price: 50000,
+                image: '1000327092.jpg',
+                soldOut: false,
+                icon: '🦊'
+            },
+            {
+                id: 'fr-kangaroo',
+                name: 'FR Kangaroo',
+                badges: ['F', 'R'],
+                price: 95000,
+                image: '1000327093.jpg',
+                soldOut: false,
+                icon: '🦘'
+            }
+        ];
+
+        const DEFAULT_REACTIONS = {
+            like: { emoji: '👍', count: 18, active: false },
+            love: { emoji: '❤️', count: 24, active: false },
+            fire: { emoji: '🔥', count: 11, active: false },
+            bear: { emoji: '🧸', count: 31, active: false },
+            sparkle: { emoji: '✨', count: 15, active: false }
+        };
+
+        const BEAR_QUOTES = [
+            '"Semoga hari ini kamu dapat dream pet Adopt Me yang kamu incar!" 🐻✨',
+            '"Hoki +100! Jangan lupa cek NFR Bat Dragon sebelum di-keep orang lain!" 🍯',
+            '"Pelan-pelan asal pasti, koleksi pet kamu pasti makin keren!" 🌟',
+            '"Makasih sudah mampir ke Teololetstore! Semoga harimu hangat & manis!" ☕'
+        ];
+
+        // Load Persisted State Safely
+        function loadCatalog() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.CATALOG);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+        }
+
+        function loadReactions() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.REACTIONS);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_REACTIONS));
+        }
+
+        let state = {
+            catalog: loadCatalog(),
+            adminPin: localStorage.getItem(STORAGE_KEYS.PIN) || '1234',
+            username: localStorage.getItem(STORAGE_KEYS.USERNAME) || 'guest',
+            reactions: loadReactions(),
+            cart: {},
+            currentInvoiceId: ''
+        };
+
+        function persistCatalog() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(state.catalog));
+                return true;
+            } catch (e) {
+                alert('Penyimpanan browser penuh. Perubahan belum tersimpan permanen, pakai gambar lain atau link URL.');
+                return false;
+            }
+        }
+
+        function showPetPreview() {
+            const src = document.getElementById('admin-pet-image').value.trim();
+            const img = document.getElementById('admin-pet-preview');
+            img.classList.toggle('hidden', !src);
+            if (src) img.src = src;
+        }
+
+        // Kecilkan gambar dari galeri (maks 400px) supaya muat di penyimpanan browser
+        function pickPetImage(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                const k = Math.min(1, 400 / Math.max(img.width, img.height));
+                const c = document.createElement('canvas');
+                c.width = Math.round(img.width * k);
+                c.height = Math.round(img.height * k);
+                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                document.getElementById('admin-pet-image').value = c.toDataURL('image/webp', 0.8);
+                URL.revokeObjectURL(url);
+                showPetPreview();
+            };
+            img.onerror = () => { URL.revokeObjectURL(url); alert('File ini tidak bisa dibaca sebagai gambar. Coba JPG atau PNG.'); };
+            img.src = url;
+        }
+
+        // Helpers
+        function formatRp(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.innerText = msg;
+            el.classList.add('toast-show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('toast-show'), 2500);
+        }
+
+        function copyToClipboard(text, label = 'Teks') {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(`${label} berhasil disalin! ✨`);
+        }
+
+        function showVinylFallback() {
+            document.getElementById('hero-banner-img').classList.add('hidden');
+            document.getElementById('vinyl-fallback').classList.remove('hidden');
+        }
+
+        function showQrisFallback() {
+            document.getElementById('qris-img').classList.add('hidden');
+            document.getElementById('qris-fallback').classList.remove('hidden');
+        }
+
+        // 1. Twinkling Golden Stars Background
+        function generateStars() {
+            const layer = document.getElementById('stars-layer');
+            let html = '';
+            for (let i = 0; i < 40; i++) {
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                const size = 7 + Math.random() * 12;
+                const duration = (2.6 + Math.random() * 3.5).toFixed(2);
+                const delay = (Math.random() * 3).toFixed(2);
+                const fill = Math.random() > 0.25 ? '#fde68a' : '#fef3c7';
+                html += `<svg class="star-twinkle absolute" style="top:${top}%;left:${left}%;width:${size}px;height:${size}px;--duration:${duration}s;--delay:${delay}s;filter:drop-shadow(0 0 5px rgba(253,230,138,0.6));" viewBox="0 0 24 24" fill="${fill}" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L14.4 9.2L22 9.5L16 14.2L18 21.5L12 17.3L6 21.5L8 14.2L2 9.5L9.6 9.2L12 2Z"/></svg>`;
+            }
+            layer.innerHTML = html;
+        }
+
+        // 2. Render Reactions Bar
+        function renderReactions() {
+            const bar = document.getElementById('reactions-bar');
+            bar.innerHTML = Object.entries(state.reactions).map(([key, item]) => {
+                const activeCls = item.active
+                    ? 'bg-amber-300 border-amber-600'
+                    : 'bg-white/80 hover:bg-white border-amber-900/15';
+                return `<button onclick="toggleReaction('${key}')" class="px-3 py-1.5 rounded-full border text-xs font-bold text-stone-800 flex items-center gap-1.5 shadow-sm transition active:scale-95 ${activeCls}">
+                    <span>${item.emoji}</span> <span>${item.count}</span>
+                </button>`;
+            }).join('');
+        }
+
+        function toggleReaction(key) {
+            const item = state.reactions[key];
+            if (!item) return;
+            item.active = !item.active;
+            item.count += item.active ? 1 : -1;
+            localStorage.setItem(STORAGE_KEYS.REACTIONS, JSON.stringify(state.reactions));
+            renderReactions();
+        }
+
+        // 3. Render 2-Column Catalog Grid
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('filter-status').value;
+
+            const filtered = state.catalog.filter(pet => {
+                const matchName = pet.name.toLowerCase().includes(q);
+                const matchStatus = statusFilter === 'all'
+                    || (statusFilter === 'available' && !pet.soldOut)
+                    || (statusFilter === 'sold' && pet.soldOut);
+                return matchName && matchStatus;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-2 glass-card rounded-2xl p-8 text-center text-amber-200/80 text-sm">Pet tidak ditemukan. Coba kata kunci atau filter lain ya 🐻</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(pet => {
+                const qty = state.cart[pet.id] || 0;
+                const badgesHtml = (pet.badges || []).map(b => {
+                    const cls = b === 'M' ? 'badge-m' : b === 'N' ? 'badge-n' : (b === 'F' ? 'badge-f' : 'badge-r');
+                    return `<span class="${cls} text-[9px] sm:text-[10px] font-extrabold px-1.5 py-0.5 rounded-md">${b}</span>`;
+                }).join('');
+
+                let actionHtml = '';
+                if (pet.soldOut) {
+                    actionHtml = `<button disabled class="w-full py-2 rounded-xl bg-stone-400/50 text-stone-700 text-[11px] sm:text-xs font-bold cursor-not-allowed">SOLD OUT</button>`;
+                } else if (qty === 0) {
+                    actionHtml = `<button onclick="addToCart('${pet.id}')" class="w-full py-2 rounded-xl bg-gradient-to-r from-[#3d281c] to-[#5c3a21] hover:from-[#4d3222] hover:to-[#6e4629] text-amber-100 text-[11px] sm:text-xs font-bold shadow transition active:scale-95">+ Pilih Pet</button>`;
+                } else {
+                    actionHtml = `<div class="flex items-center justify-between bg-[#3d281c] rounded-xl p-1">
+                        <button onclick="updateQty('${pet.id}', -1)" class="w-7 h-7 rounded-lg bg-amber-200/20 hover:bg-amber-200/30 text-amber-100 font-bold text-sm leading-none transition">−</button>
+                        <span class="text-xs font-bold text-amber-300">${qty}</span>
+                        <button onclick="updateQty('${pet.id}', 1)" class="w-7 h-7 rounded-lg bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-sm leading-none transition">+</button>
+                    </div>`;
+                }
+
+                return `<div class="cream-card rounded-2xl sm:rounded-3xl p-2 sm:p-2.5 flex flex-col justify-between transition duration-300 ${pet.soldOut ? 'opacity-65 grayscale-[35%]' : 'hover:-translate-y-1'}">
+                    <div class="relative aspect-square w-full bg-white rounded-xl sm:rounded-2xl flex items-center justify-center p-2 overflow-hidden border border-amber-900/10">
+                        <div class="absolute top-1.5 right-1.5 flex gap-0.5 z-10">${badgesHtml}</div>
+                        ${pet.soldOut ? `<div class="absolute inset-0 bg-stone-900/45 z-20 flex items-center justify-center"><span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] sm:text-xs font-extrabold tracking-wider shadow-lg rotate-[-6deg]">SOLD OUT</span></div>` : ''}
+                        <img src="${pet.image || ''}" alt="${pet.name}" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center text-4xl sm:text-5xl select-none">${pet.icon || '🐾'}</div>
+                    </div>
+                    <div class="pt-2.5 px-0.5 pb-0.5 flex-1 flex flex-col justify-between gap-2">
+                        <div>
+                            <h3 class="font-serif-title text-sm sm:text-base font-bold text-stone-900 leading-tight truncate">${pet.name}</h3>
+                            <p class="text-xs sm:text-sm font-extrabold text-amber-800 mt-0.5">${formatRp(pet.price)}</p>
+                            <p class="text-[10px] font-semibold text-stone-500">Stok: ${pet.soldOut ? 0 : stockOf(pet)}</p>
+                        </div>
+                        ${actionHtml}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // 4. Cart Functions
+        // Pet lama tanpa data stok dianggap punya 1
+        function stockOf(pet) { return pet.stock ?? (pet.soldOut ? 0 : 1); }
+
+        // Kosongkan keranjang yang sudah dibayar
+        function clearPaidCart() {
+            if (!state.paid) return false;
+            state.cart = {};
+            state.paid = false;
+            renderCatalog();
+            updateCartUI();
+            return true;
+        }
+
+        function addToCart(id) {
+            clearPaidCart();
+            const pet = state.catalog.find(p => p.id === id);
+            if (!pet || pet.soldOut) return;
+            state.cart[id] = 1;
+            renderCatalog();
+            updateCartUI();
+            showToast(`${pet.name} ditambahkan ke keranjang!`);
+        }
+
+        function updateQty(id, delta) {
+            if (clearPaidCart()) return;
+            const pet = state.catalog.find(p => p.id === id);
+            const next = (state.cart[id] || 0) + delta;
+            if (delta > 0 && pet && next > stockOf(pet)) return showToast(`Stok ${pet.name} cuma ${stockOf(pet)}`);
+            if (next <= 0) delete state.cart[id];
+            else state.cart[id] = next;
+            renderCatalog();
+            updateCartUI();
+        }
+
+        function calculateTotal() {
+            return Object.entries(state.cart).reduce((sum, [id, qty]) => {
+                const pet = state.catalog.find(p => p.id === id);
+                return sum + (pet ? pet.price * qty : 0);
+            }, 0);
+        }
+
+        function updateCartUI() {
+            // Remove sold-out or deleted items from cart automatically
+            Object.keys(state.cart).forEach(id => {
+                const pet = state.catalog.find(p => p.id === id);
+                if (!pet || pet.soldOut) delete state.cart[id];
+            });
+            const count = Object.values(state.cart).reduce((a, b) => a + b, 0);
+            const total = calculateTotal();
+            document.getElementById('cart-count').innerText = count;
+            document.getElementById('cart-total').innerText = formatRp(total);
+            const bar = document.getElementById('sticky-cart-bar');
+            if (count > 0) bar.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+            else bar.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+        }
+
+        // 5. Modals & User Helpers
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function saveUsername() {
+            const val = document.getElementById('input-username').value.trim().replace(/^@/, '');
+            if (!val) return showToast('Username tidak boleh kosong!');
+            state.username = val;
+            localStorage.setItem(STORAGE_KEYS.USERNAME, val);
+            document.getElementById('display-username').innerText = '@' + val;
+            closeModal('modal-username');
+            showToast(`Halo, @${val}! 🐻`);
+        }
+
+        function tapBearMascot() {
+            document.getElementById('bear-quote-text').innerText = BEAR_QUOTES[Math.floor(Math.random() * BEAR_QUOTES.length)];
+            openModal('modal-bear');
+        }
+
+        // 6. Checkout & QRIS Flow
+        function openCheckoutModal() {
+            if (clearPaidCart()) return;
+            const total = calculateTotal();
+            if (total <= 0) return;
+            state.currentInvoiceId = 'TLT-' + Math.floor(10000 + Math.random() * 90000);
+            document.getElementById('checkout-step-pay').classList.remove('hidden');
+            document.getElementById('checkout-step-success').classList.add('hidden');
+            document.getElementById('checkout-title').innerText = 'Checkout & Pembayaran';
+            document.getElementById('checkout-subtitle').innerText = 'Teololetstore • Invoice Resmi';
+            document.getElementById('invoice-id-preview').innerText = state.currentInvoiceId;
+            document.getElementById('invoice-username').innerText = '@' + state.username;
+            document.getElementById('invoice-total-display').innerText = formatRp(total);
+            document.getElementById('copy-nominal-label').innerText = formatRp(total);
+
+            const list = document.getElementById('invoice-items-list');
+            list.innerHTML = Object.entries(state.cart).map(([id, qty]) => {
+                const pet = state.catalog.find(p => p.id === id);
+                if (!pet) return '';
+                return `<div class="flex justify-between text-stone-700 font-medium"><span>${qty}x ${pet.name}</span><span class="font-bold text-stone-900">${formatRp(pet.price * qty)}</span></div>`;
+            }).join('');
+
+            openModal('modal-checkout');
+        }
+
+        function copyTotalNominal() {
+            copyToClipboard(calculateTotal().toString(), 'Total nominal');
+        }
+
+        function confirmPayment() {
+            document.getElementById('receipt-id').innerText = state.currentInvoiceId;
+            document.getElementById('receipt-username').innerText = '@' + state.username;
+            document.getElementById('receipt-total').innerText = formatRp(calculateTotal());
+            document.getElementById('checkout-title').innerText = 'Invoice Berhasil';
+            document.getElementById('checkout-subtitle').innerText = 'Menunggu Verifikasi Seller';
+            document.getElementById('checkout-step-pay').classList.add('hidden');
+            document.getElementById('checkout-step-success').classList.remove('hidden');
+
+            // Kurangi stok; habis = otomatis Sold Out
+            Object.entries(state.cart).forEach(([id, qty]) => {
+                const pet = state.catalog.find(p => p.id === id);
+                if (!pet) return;
+                pet.stock = Math.max(0, stockOf(pet) - qty);
+                if (pet.stock === 0) pet.soldOut = true;
+            });
+            state.paid = true;
+            persistCatalog();
+            renderCatalog();
+        }
+
+        function copyReceiptText() {
+            const items = Object.entries(state.cart).map(([id, qty]) => {
+                const pet = state.catalog.find(p => p.id === id);
+                return pet ? `- ${qty}x ${pet.name} (${formatRp(pet.price * qty)})` : '';
+            }).join('\n');
+            copyToClipboard(`Invoice Teololetstore\nID: ${state.currentInvoiceId}\nRoblox: @${state.username}\nTotal: ${formatRp(calculateTotal())}\nStatus: Menunggu Verifikasi Seller\n\nPesanan:\n${items}`, 'Ringkasan invoice');
+        }
+
+        function finishAndClose() {
+            state.cart = {};
+            renderCatalog();
+            updateCartUI();
+            closeModal('modal-checkout');
+            showToast('Terima kasih sudah order di Teololetstore! 🐻');
+        }
+
+        // 7. Admin Panel Logic (PIN-Protected)
+        function openAdminEntry() {
+            document.getElementById('input-admin-pin').value = '';
+            openModal('modal-admin-login');
+            setTimeout(() => document.getElementById('input-admin-pin').focus(), 100);
+        }
+
+        function verifyAdminPin() {
+            const entered = document.getElementById('input-admin-pin').value.trim();
+            if (entered === state.adminPin) {
+                closeModal('modal-admin-login');
+                renderAdminList();
+                openModal('modal-admin-panel');
+                showToast('Selamat datang di Panel Admin! 🛠️');
+            } else {
+                showToast('PIN Admin salah! Coba lagi.');
+                document.getElementById('input-admin-pin').value = '';
+            }
+        }
+
+        function renderAdminList() {
+            const list = document.getElementById('admin-pet-list');
+            document.getElementById('admin-total-count').innerText = state.catalog.length;
+            if (state.catalog.length === 0) {
+                list.innerHTML = `<div class="text-center text-xs text-stone-500 py-4 bg-white/60 rounded-xl">Belum ada pet di katalog.</div>`;
+                return;
+            }
+            list.innerHTML = state.catalog.map(pet => `
+                <div class="bg-white/90 rounded-xl p-2.5 border border-amber-900/15 flex items-center justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xs font-bold text-stone-900 truncate flex items-center gap-1.5">
+                            ${pet.name}
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${pet.soldOut ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+                                ${pet.soldOut ? 'Sold Out' : 'Tersedia'}
+                            </span>
+                        </div>
+                        <div class="text-[11px] font-semibold text-amber-800">${formatRp(pet.price)} • ${(pet.badges || []).join('') || '-'} • Stok: ${stockOf(pet)}</div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="toggleStockAdmin('${pet.id}')" title="Ubah Status Stok" class="px-2 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-bold">
+                            ${pet.soldOut ? '✓ Ready' : 'Sold'}
+                        </button>
+                        <button onclick="editPetAdmin('${pet.id}')" title="Edit" class="px-2 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 text-[10px] font-bold">
+                            ✏️
+                        </button>
+                        <button onclick="deletePetAdmin('${pet.id}')" title="Hapus" class="px-2 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-bold">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveAdminPet() {
+            const editId = document.getElementById('admin-edit-id').value;
+            const name = document.getElementById('admin-pet-name').value.trim();
+            const price = parseInt(document.getElementById('admin-pet-price').value, 10);
+            const image = document.getElementById('admin-pet-image').value.trim();
+            const stock = Math.max(0, parseInt(document.getElementById('admin-pet-stock').value, 10) || 0);
+            const soldOut = stock === 0 || document.getElementById('admin-pet-status').value === 'sold';
+            const badges = [];
+            if (document.getElementById('badge-chk-M').checked) badges.push('M');
+            if (document.getElementById('badge-chk-N').checked) badges.push('N');
+            if (document.getElementById('badge-chk-F').checked) badges.push('F');
+            if (document.getElementById('badge-chk-R').checked) badges.push('R');
+
+            if (!name || isNaN(price) || price < 0) {
+                return showToast('Isi nama pet dan harga angka yang valid!');
+            }
+
+            if (editId) {
+                const idx = state.catalog.findIndex(p => p.id === editId);
+                if (idx !== -1) {
+                    state.catalog[idx] = { ...state.catalog[idx], name, price, image, badges, soldOut, stock };
+                    showToast(`${name} berhasil diperbarui!`);
+                }
+            } else {
+                const newId = 'pet-' + Date.now();
+                state.catalog.push({ id: newId, name, price, image, badges, soldOut, stock, icon: '🐾' });
+                showToast(`${name} berhasil ditambahkan!`);
+            }
+
+            persistCatalog();
+            resetAdminForm();
+            renderAdminList();
+            renderCatalog();
+            updateCartUI();
+        }
+
+        function editPetAdmin(id) {
+            const pet = state.catalog.find(p => p.id === id);
+            if (!pet) return;
+            document.getElementById('admin-edit-id').value = pet.id;
+            document.getElementById('admin-pet-name').value = pet.name;
+            document.getElementById('admin-pet-price').value = pet.price;
+            document.getElementById('admin-pet-image').value = pet.image || '';
+            document.getElementById('admin-pet-file').value = '';
+            showPetPreview();
+            document.getElementById('admin-pet-status').value = pet.soldOut ? 'sold' : 'available';
+            document.getElementById('admin-pet-stock').value = stockOf(pet);
+            document.getElementById('badge-chk-M').checked = (pet.badges || []).includes('M');
+            document.getElementById('badge-chk-N').checked = (pet.badges || []).includes('N');
+            document.getElementById('badge-chk-F').checked = (pet.badges || []).includes('F');
+            document.getElementById('badge-chk-R').checked = (pet.badges || []).includes('R');
+            document.getElementById('admin-form-title').innerText = '✏️ Edit Pet: ' + pet.name;
+            document.getElementById('admin-save-btn').innerText = 'Simpan Perubahan';
+            document.getElementById('admin-cancel-edit-btn').classList.remove('hidden');
+        }
+
+        function resetAdminForm() {
+            document.getElementById('admin-edit-id').value = '';
+            document.getElementById('admin-pet-name').value = '';
+            document.getElementById('admin-pet-price').value = '';
+            document.getElementById('admin-pet-image').value = '';
+            document.getElementById('admin-pet-file').value = '';
+            showPetPreview();
+            document.getElementById('admin-pet-status').value = 'available';
+            document.getElementById('badge-chk-M').checked = false;
+            document.getElementById('badge-chk-N').checked = false;
+            document.getElementById('admin-pet-stock').value = 1;
+            document.getElementById('badge-chk-F').checked = true;
+            document.getElementById('badge-chk-R').checked = true;
+            document.getElementById('admin-form-title').innerText = '➕ Tambah Pet Baru';
+            document.getElementById('admin-save-btn').innerText = 'Simpan Pet';
+            document.getElementById('admin-cancel-edit-btn').classList.add('hidden');
+        }
+
+        function toggleStockAdmin(id) {
+            const pet = state.catalog.find(p => p.id === id);
+            if (!pet) return;
+            pet.soldOut = !pet.soldOut;
+            if (!pet.soldOut && stockOf(pet) === 0) pet.stock = 1;
+            persistCatalog();
+            renderAdminList();
+            renderCatalog();
+            updateCartUI();
+            showToast(`${pet.name} ditandai ${pet.soldOut ? 'Sold Out' : 'Tersedia'}!`);
+        }
+
+        function deletePetAdmin(id) {
+            const pet = state.catalog.find(p => p.id === id);
+            if (!pet) return;
+            state.catalog = state.catalog.filter(p => p.id !== id);
+            persistCatalog();
+            renderAdminList();
+            renderCatalog();
+            updateCartUI();
+            showToast(`${pet.name} dihapus dari katalog.`);
+        }
+
+        function changeAdminPin() {
+            const newPin = document.getElementById('admin-new-pin').value.trim();
+            if (!/^[0-9]{6}$/.test(newPin)) return showToast('PIN harus 6 angka!');
+            state.adminPin = newPin;
+            localStorage.setItem(STORAGE_KEYS.PIN, newPin);
+            const owner = JSON.parse(localStorage.getItem('teololet_owner') || 'null');
+            if (owner) localStorage.setItem('teololet_owner', JSON.stringify({ ...owner, pin: newPin }));
+            document.getElementById('admin-new-pin').value = '';
+            showToast('PIN Admin berhasil diganti! 🔑');
+        }
+
+        function resetDefaultCatalog() {
+            state.catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+            persistCatalog();
+            resetAdminForm();
+            renderAdminList();
+            renderCatalog();
+            updateCartUI();
+            showToast('Katalog dikembalikan ke 4 pet awal!');
+        }
+
+        // Initialize on Load
+        window.onload = function() {
+            document.getElementById('display-username').innerText = '@' + state.username;
+            generateStars();
+            renderReactions();
+            renderCatalog();
+            updateCartUI();
+        };
+    </script>
+<div id="login-screen" class="fixed inset-0 z-[999] overflow-auto flex p-5" style="background:inherit">
+    <form id="login-form" class="cream-card rounded-3xl p-6 w-full max-w-sm m-auto">
+        <h2 class="font-serif-title text-2xl font-bold text-stone-900">🧸 Teololetstore</h2>
+        <p class="text-xs text-stone-600 mb-4">Login khusus owner.</p>
+        <label class="text-xs font-bold text-stone-700">Username Telegram<input id="login-user" required autocapitalize="none" maxlength="32" class="w-full mt-1 mb-3 px-3 py-3 rounded-xl bg-[#fffaf3] border border-amber-900/20 text-sm font-semibold text-stone-900 focus:outline-none focus:border-amber-600"></label>
+        <label class="text-xs font-bold text-stone-700">PIN (6 angka)<input id="login-pin" type="password" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" class="w-full mt-1 mb-3 px-3 py-3 rounded-xl bg-[#fffaf3] border border-amber-900/20 text-sm font-semibold text-stone-900 focus:outline-none focus:border-amber-600"></label>
+        <p id="login-msg" class="text-xs font-bold text-rose-700 mb-2" role="status"></p>
+        <button class="w-full py-3 rounded-xl bg-gradient-to-r from-[#3d281c] to-[#5c3a21] text-amber-100 text-sm font-bold">Masuk</button>
+        <p class="text-[11px] text-stone-500 mt-3">Login pertama akan menjadi akun owner di perangkat ini.</p>
+    </form>
+</div>
+<script>
+// Sementara: akun tersimpan di perangkat ini saja
+(() => {
+    const screen = document.getElementById('login-screen');
+    screen.style.background = getComputedStyle(document.body).background;
+    document.getElementById('login-form').onsubmit = e => {
+        e.preventDefault();
+        const name = document.getElementById('login-user').value.trim().replace(/^@/, '').toLowerCase();
+        const pin = document.getElementById('login-pin').value;
+        if (!name) return;
+        const owner = JSON.parse(localStorage.getItem('teololet_owner') || 'null');
+        if (owner && (owner.name !== name || owner.pin !== pin)) return document.getElementById('login-msg').textContent = 'Username atau PIN salah.';
+        localStorage.setItem('teololet_owner', JSON.stringify({ name, pin }));
+        screen.remove();
+        renderAdminList();
+        openModal('modal-admin-panel');
+
+        const btn = document.createElement('button');
+        btn.textContent = '⬇️ Unduh katalog untuk web customer';
+        btn.className = 'fixed bottom-3 left-3 right-3 z-[60] py-3 rounded-xl bg-amber-400 text-stone-950 text-sm font-bold shadow-lg';
+        btn.onclick = () => {
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(new Blob(['window.KATALOG = ' + JSON.stringify(state.catalog) + ';'], { type: 'text/javascript' }));
+            link.download = 'katalog.js';
+            link.click();
+        };
+        document.body.appendChild(btn);
+    };
+})();
+</script>
+</body>
+</html>
